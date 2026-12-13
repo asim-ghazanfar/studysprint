@@ -1,3 +1,4 @@
+import { isUuid } from "./decks";
 import { getSupabase } from "./supabase-server";
 
 export type Card = {
@@ -28,4 +29,20 @@ export async function insertCard(
     .from("cards")
     .insert({ deck_id: deckId, front, back });
   if (error) throw new Error("Could not save card");
+}
+
+export async function getCard(id: string): Promise<Card | null> {
+  if (!isUuid(id)) return null;
+  const { data, error } = await getSupabase()
+    .from("cards")
+    .select("id, deck_id, front, back, box, created_at")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error("Could not load card");
+  return data;
+}
+
+export async function updateCardBox(id: string, box: number): Promise<void> {
+  const { error } = await getSupabase().from("cards").update({ box }).eq("id", id);
+  if (error) throw new Error("Could not save answer");
 }

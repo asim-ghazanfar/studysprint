@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
@@ -11,6 +12,12 @@ export async function DeckDetails({ id }: { id: string }) {
   return (
     <>
       <h1 className="text-3xl font-bold">{deck.name}</h1>
+      <Link
+        href={`/decks/${deck.id}/study`}
+        className="self-start rounded bg-zinc-900 px-4 py-2 text-white"
+      >
+        Study this deck
+      </Link>
       <AddCardForm deckId={deck.id} />
       <section>
         <h2 className="mb-2 text-lg font-semibold">Cards ({cards.length})</h2>

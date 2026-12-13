@@ -18,8 +18,12 @@ export async function insertDeck(name: string): Promise<void> {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+export function isUuid(id: string): boolean {
+  return UUID.test(id);
+}
+
 export async function getDeck(id: string): Promise<Deck | null> {
-  if (!UUID.test(id)) return null;
+  if (!isUuid(id)) return null;
   const { data, error } = await getSupabase()
     .from("decks")
     .select("id, name, created_at")
