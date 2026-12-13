@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks } from "@/lib/decks";
 
@@ -12,8 +13,13 @@ export async function DeckList() {
   return (
     <ul className="flex flex-col gap-2">
       {decks.map((deck) => (
-        <li key={deck.id} className="rounded border border-zinc-200 px-3 py-2">
-          {deck.name}
+        <li key={deck.id}>
+          <Link
+            href={`/decks/${deck.id}`}
+            className="block rounded border border-zinc-200 px-3 py-2 hover:bg-zinc-50"
+          >
+            {deck.name}
+          </Link>
         </li>
       ))}
     </ul>
