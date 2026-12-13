@@ -14,7 +14,11 @@ export async function createDeck(
   const result = validateDeckName(raw);
   if (!result.ok) return { error: result.error, name: raw };
 
-  await insertDeck(result.name);
+  try {
+    await insertDeck(result.name);
+  } catch {
+    return { error: "Could not create deck. Please try again.", name: raw };
+  }
   revalidatePath("/");
   return { error: null, name: "" };
 }
