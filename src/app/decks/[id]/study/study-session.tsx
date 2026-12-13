@@ -22,7 +22,10 @@ export function StudySession({ deckId, cards: initialCards }: { deckId: string; 
         <h2 className="text-2xl font-bold">Done</h2>
         <p className="text-zinc-600">You studied all {cards.length} cards in this deck.</p>
         <div className="flex gap-4">
-          <Link href={`/decks/${deckId}/study`} className="underline">Study again</Link>
+          {/* Full reload: starts a fresh session ordered by the newly saved boxes. */}
+          <button onClick={() => window.location.reload()} className="underline">
+            Study again
+          </button>
           <Link href={`/decks/${deckId}`} className="underline">Back to deck</Link>
         </div>
       </section>

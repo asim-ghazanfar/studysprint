@@ -7,7 +7,7 @@ import { nextBox, type Answer } from "@/lib/leitner";
 export type AnswerResult = { ok: true; box: number } | { ok: false; error: string };
 
 export async function answerCard(cardId: string, answer: Answer): Promise<AnswerResult> {
-  if (answer !== "right" && answer !== "wrong") {
+  if (typeof cardId !== "string" || (answer !== "right" && answer !== "wrong")) {
     return { ok: false, error: "Invalid answer" };
   }
   try {

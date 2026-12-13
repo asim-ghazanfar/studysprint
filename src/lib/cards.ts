@@ -1,4 +1,4 @@
-import { isUuid } from "./decks";
+import { isUuid } from "./ids";
 import { getSupabase } from "./supabase-server";
 
 export type Card = {
