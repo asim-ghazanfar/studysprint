@@ -1,0 +1,65 @@
+{
+  "skills": {
+    "code-review": {
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "diagnosing-bugs": {
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "frontend-design": {
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/cpo/plugins/frontend-design",
+      "sourceType": "local"
+    },
+    "grill-me": {
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "grilling": {
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "implement": {
+      "computedHash": "317f803d6c930c75f90f332c17fa841f6484b1b4e7b533c3a18bb04e4ce488bc",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "setup-matt-pocock-skills": {
+      "computedHash": "3262bb8a8f956e7f74d86739fdba726eef9fe0db5036d52cfe712d2b29cbe557",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "tdd": {
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "to-spec": {
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    },
+    "to-tickets": {
+      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "installMode": "copy",
+      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
