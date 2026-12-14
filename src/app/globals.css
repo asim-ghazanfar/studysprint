@@ -13,6 +13,9 @@
   --color-blush: #f5e6e1;
   --color-blush-dark: #efdad3;
   --color-clay-dark: #8e4b40;
+  --color-box-2: #cfe0d8;
+  --color-box-3: #a9c7ba;
+  --color-box-4: #4f7b6c;
   --font-sans: var(--font-ui);
   --font-card: var(--font-literata);
   --shadow-soft: 0 1px 2px rgb(60 50 40 / 0.06), 0 10px 30px -14px rgb(60 50 40 / 0.28);

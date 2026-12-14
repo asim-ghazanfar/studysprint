@@ -4,9 +4,9 @@ import { cardCount } from "../../ui";
 // Deeper sage for higher boxes, so progress reads at a glance.
 const filled = [
   "bg-accent-tint text-ink",
-  "bg-[#cfe0d8] text-ink",
-  "bg-[#a9c7ba] text-ink",
-  "bg-[#4f7b6c] text-white",
+  "bg-box-2 text-ink",
+  "bg-box-3 text-ink",
+  "bg-box-4 text-white",
   "bg-accent text-white",
 ];
 
@@ -17,7 +17,6 @@ export function BoxSummary({ cards }: { cards: { box: number }[] }) {
       {counts.map((count, i) => (
         <li
           key={i}
-          aria-label={`Box ${i + 1}: ${cardCount(count)}`}
           className={`flex flex-col items-center gap-0.5 rounded-xl px-1 py-3 ${
             count > 0 ? filled[i] : "border border-dashed border-line text-muted"
           }`}
@@ -27,6 +26,9 @@ export function BoxSummary({ cards }: { cards: { box: number }[] }) {
           </span>
           <span aria-hidden="true" className="text-xs">
             Box {i + 1}
+          </span>
+          <span className="sr-only">
+            Box {i + 1}: {cardCount(count)}
           </span>
         </li>
       ))}
