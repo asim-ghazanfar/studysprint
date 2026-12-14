@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterAnswer, nextBox, studyOrder } from "./leitner";
+import { afterAnswer, boxCounts, nextBox, studyOrder } from "./leitner";
 
 describe("nextBox", () => {
   it("moves a card in box 2 answered correctly to box 3", () => {
@@ -52,5 +52,16 @@ describe("afterAnswer", () => {
 
   it("does not queue a card again when its second try is missed", () => {
     expect(afterAnswer([item("a", true), item("b")], "wrong")).toEqual([item("b")]);
+  });
+});
+
+describe("boxCounts", () => {
+  it("counts zero cards in every box for an empty deck", () => {
+    expect(boxCounts([])).toEqual([0, 0, 0, 0, 0]);
+  });
+
+  it("counts cards per box, given cards in boxes 1, 3, 3 and 5", () => {
+    const cards = [{ box: 1 }, { box: 3 }, { box: 3 }, { box: 5 }];
+    expect(boxCounts(cards)).toEqual([1, 0, 2, 0, 1]);
   });
 });
