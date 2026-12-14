@@ -25,3 +25,10 @@ export function afterAnswer<T extends QueueItem>(queue: T[], answer: Answer): T[
   }
   return rest;
 }
+
+// How many cards sit in each box; index 0 is box 1.
+export function boxCounts(cards: { box: number }[]): number[] {
+  const counts = Array<number>(MAX_BOX).fill(0);
+  for (const { box } of cards) counts[box - 1] += 1;
+  return counts;
+}
