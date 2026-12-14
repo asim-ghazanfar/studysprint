@@ -5,6 +5,7 @@ import { getDeck } from "@/lib/decks";
 import { BoxMeter } from "../../box-meter";
 import { buttonPrimary, cardCount, emptyState, heading, panel, subheading } from "../../ui";
 import { AddCardForm } from "./add-card-form";
+import { BoxSummary } from "./box-summary";
 import { DeleteDeck } from "./delete-deck";
 
 export async function DeckDetails({ id }: { id: string }) {
@@ -20,6 +21,7 @@ export async function DeckDetails({ id }: { id: string }) {
           Study this deck
         </Link>
       </div>
+      <BoxSummary cards={cards} />
       <AddCardForm deckId={deck.id} />
       <section className="flex flex-col gap-3">
         <h2 className={subheading}>
