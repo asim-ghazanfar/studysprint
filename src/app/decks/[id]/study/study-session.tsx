@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { afterAnswer, type Answer } from "@/lib/leitner";
-import { buttonPrimary, buttonSoft, errorText, link, panel } from "../../../ui";
+import { buttonPrimary, buttonSoft, cardCount, errorText, link, panel } from "../../../ui";
 import { answerCard } from "./actions";
 import { FlashCard } from "./flash-card";
 
@@ -36,7 +36,7 @@ export function StudySession({
         </span>
         <h1 className="text-3xl font-bold">Done</h1>
         <p className="max-w-prose text-lg text-muted">
-          You studied all {initialCards.length} cards in {deckName}. Cards you missed are back in
+          You studied {initialCards.length === 1 ? "the only card" : `all ${cardCount(initialCards.length)}`} in {deckName}. Cards you missed are back in
           box 1, so they come first next time.
         </p>
         <div className="flex flex-wrap items-center gap-4">
