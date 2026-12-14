@@ -8,6 +8,7 @@ const button =
   "inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 font-bold transition-colors disabled:opacity-50";
 export const buttonPrimary = `${button} bg-accent text-white hover:bg-accent-dark`;
 export const buttonSoft = `${button} bg-blush text-clay-dark hover:bg-blush-dark`;
+export const buttonGhost = `${button} text-ink hover:bg-accent-tint`;
 export const link = "text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent";
 export const errorText = "text-sm font-bold text-rule";
 export const emptyState =
