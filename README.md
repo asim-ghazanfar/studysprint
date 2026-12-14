@@ -12,6 +12,7 @@ A small flashcard app: create a deck, add cards (question on the front, answer o
 | --- | --- |
 | PRD | [`.scratch/studysprint/spec.md`](.scratch/studysprint/spec.md) |
 | Tickets | [`.scratch/studysprint/issues/`](.scratch/studysprint/issues/) |
+| Reflection | [`REFLECTION.md`](REFLECTION.md) |
 | Project rules | [`CLAUDE.md`](CLAUDE.md) |
 | Agent skills | [`.agents/skills/`](.agents/skills/) (pinned in [`skills-lock.json`](skills-lock.json)) |
 | Database schema | [`supabase/schema.sql`](supabase/schema.sql) |
