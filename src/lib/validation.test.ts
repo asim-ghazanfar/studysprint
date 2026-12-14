@@ -34,6 +34,27 @@ describe("validateDeckName", () => {
       name: "Spanish",
     });
   });
+
+  it("rejects a name that matches an existing deck, ignoring case", () => {
+    expect(validateDeckName("spanish", ["French", "Spanish"])).toEqual({
+      ok: false,
+      error: 'You already have a deck called "Spanish"',
+    });
+  });
+
+  it("rejects a duplicate even with surrounding spaces on either side", () => {
+    expect(validateDeckName("  Spanish ", [" Spanish"])).toEqual({
+      ok: false,
+      error: 'You already have a deck called "Spanish"',
+    });
+  });
+
+  it("accepts a name that only resembles an existing deck", () => {
+    expect(validateDeckName("Spanish 2", ["Spanish"])).toEqual({
+      ok: true,
+      name: "Spanish 2",
+    });
+  });
 });
 
 describe("validateCard", () => {

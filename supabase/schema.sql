@@ -18,3 +18,6 @@ create table cards (
 
 alter table decks enable row level security;
 alter table cards enable row level security;
+
+-- Deck names are unique, ignoring case and surrounding spaces.
+create unique index decks_name_unique_ci on decks (lower(btrim(name)));

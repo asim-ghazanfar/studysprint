@@ -16,8 +16,18 @@ export async function listDecks(): Promise<DeckSummary[]> {
   }));
 }
 
+export class DuplicateDeckNameError extends Error {}
+
+export async function listDeckNames(): Promise<string[]> {
+  const { data, error } = await getSupabase().from("decks").select("name");
+  if (error) throw new Error("Could not load decks");
+  return (data ?? []).map((d) => d.name);
+}
+
 export async function insertDeck(name: string): Promise<void> {
   const { error } = await getSupabase().from("decks").insert({ name });
+  // 23505 = unique violation from the case-insensitive name index.
+  if (error?.code === "23505") throw new DuplicateDeckNameError(name);
   if (error) throw new Error("Could not create deck");
 }
 

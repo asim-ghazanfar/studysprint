@@ -2,11 +2,19 @@ export type DeckNameResult =
   | { ok: true; name: string }
   | { ok: false; error: string };
 
-export function validateDeckName(input: string): DeckNameResult {
+export function validateDeckName(
+  input: string,
+  existingNames: string[] = [],
+): DeckNameResult {
   const name = input.trim();
   if (name.length === 0) return { ok: false, error: "Deck name is required" };
   if (name.length > 80) {
     return { ok: false, error: "Deck name must be 80 characters or fewer" };
+  }
+  const key = name.toLowerCase();
+  const existing = existingNames.find((n) => n.trim().toLowerCase() === key);
+  if (existing !== undefined) {
+    return { ok: false, error: `You already have a deck called "${existing.trim()}"` };
   }
   return { ok: true, name };
 }
