@@ -1,64 +1,64 @@
 {
   "skills": {
     "code-review": {
-      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "computedHash": "01451680bee1eec827067cff76ef6c64541bbfe08646e87fcd8f08d47e643e10",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "diagnosing-bugs": {
       "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "frontend-design": {
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/cpo/plugins/frontend-design",
-      "sourceType": "local"
+      "source": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+      "sourceType": "git"
     },
     "grill-me": {
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "grilling": {
-      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "computedHash": "74de5501c2b0cec8410bf4ebc9eaddc84f6f7706e04d2c70a814872b1c44e410",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "implement": {
-      "computedHash": "317f803d6c930c75f90f332c17fa841f6484b1b4e7b533c3a18bb04e4ce488bc",
+      "computedHash": "560465496ad0669329993bfdd0604e5c93b5c2446309a76f486040010b063908",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "setup-matt-pocock-skills": {
-      "computedHash": "3262bb8a8f956e7f74d86739fdba726eef9fe0db5036d52cfe712d2b29cbe557",
+      "computedHash": "77594679663ef582b544188e02fd4347a8e2aaab1401fb1d2b2b411d0ea729c2",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "tdd": {
-      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "to-spec": {
       "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     },
     "to-tickets": {
-      "computedHash": "47fd8213fdeb06518742443d9acee53deeded22572a88d8528dfca523234503b",
+      "computedHash": "17496514c92954f68eacdf2b1221e2ddb39fa231b83f03c70bc7d4422f704b2d",
       "installMode": "copy",
-      "source": "C:/Users/AGHAZA~1/AppData/Local/Temp/mp-skills",
-      "sourceType": "local"
+      "source": "https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336",
+      "sourceType": "git"
     }
   },
   "version": 2
