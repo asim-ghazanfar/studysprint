@@ -4,12 +4,12 @@
 
 **Blocked by:** 03: Study mode with Leitner boxes.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] A plan listing the components is shown and approved before coding
-- [ ] Warm off-white background with one strong accent colour used consistently
-- [ ] Study mode shows a large centred card that flips between front and back
-- [ ] "Got it" and "Missed it" buttons are large and clearly distinguishable
-- [ ] Layout works on a phone-width screen (no horizontal scrolling, tappable buttons)
-- [ ] Error messages and the empty states are styled and readable
-- [ ] No tests are deleted or weakened; `npm test`, `npm run lint` and `npm run build` pass
+- [x] A plan listing the components is shown and approved before coding
+- [x] Warm off-white background with one strong accent colour used consistently
+- [x] Study mode shows a large centred card that flips between front and back
+- [x] "Got it" and "Missed it" buttons are large and clearly distinguishable
+- [x] Layout works on a phone-width screen (no horizontal scrolling, tappable buttons)
+- [x] Error messages and the empty states are styled and readable
+- [x] No tests are deleted or weakened; `npm test`, `npm run lint` and `npm run build` pass

@@ -4,14 +4,14 @@
 
 **Blocked by:** 01: App skeleton + create and list decks.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Card validator tests are written first and fail (red), then pass (green)
-- [ ] Empty or spaces-only front is rejected with "Front is required"
-- [ ] Empty or spaces-only back is rejected with "Back is required"
-- [ ] A 201-character front is rejected with "Front must be 200 characters or fewer"; 200 characters is accepted
-- [ ] A 201-character back is rejected with "Back must be 200 characters or fewer"; 200 characters is accepted
-- [ ] Validation runs on the server; nothing is saved on error
-- [ ] After an error the form still contains what the student typed
-- [ ] A saved card appears on the deck page in box 1
-- [ ] `npm test`, `npm run lint` and `npm run build` all pass
+- [x] Card validator tests are written first and fail (red), then pass (green)
+- [x] Empty or spaces-only front is rejected with "Front is required"
+- [x] Empty or spaces-only back is rejected with "Back is required"
+- [x] A 201-character front is rejected with "Front must be 200 characters or fewer"; 200 characters is accepted
+- [x] A 201-character back is rejected with "Back must be 200 characters or fewer"; 200 characters is accepted
+- [x] Validation runs on the server; nothing is saved on error
+- [x] After an error the form still contains what the student typed
+- [x] A saved card appears on the deck page in box 1
+- [x] `npm test`, `npm run lint` and `npm run build` all pass

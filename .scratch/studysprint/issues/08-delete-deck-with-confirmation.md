@@ -4,11 +4,11 @@
 
 **Blocked by:** 02: Add cards to a deck, with validation.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] "Delete deck" never deletes without the confirmation step
-- [ ] "Cancel" keeps the deck and its cards
-- [ ] "Delete" removes the deck and all its cards (cascade) and returns to the deck list
-- [ ] The server action validates the deck id and only runs on the server with the secret key
-- [ ] A failed delete shows an error instead of crashing
-- [ ] Existing tests still pass untouched; `npm test`, `npm run lint` and `npm run build` pass
+- [x] "Delete deck" never deletes without the confirmation step
+- [x] "Cancel" keeps the deck and its cards
+- [x] "Delete" removes the deck and all its cards (cascade) and returns to the deck list
+- [x] The server action validates the deck id and only runs on the server with the secret key
+- [x] A failed delete shows an error instead of crashing
+- [x] Existing tests still pass untouched; `npm test`, `npm run lint` and `npm run build` pass

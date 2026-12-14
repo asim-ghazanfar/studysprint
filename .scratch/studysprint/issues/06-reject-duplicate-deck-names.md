@@ -4,11 +4,11 @@
 
 **Blocked by:** 01: App skeleton + create and list decks.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Duplicate-name tests are written first through the deck-name validator and fail (red), then pass (green)
-- [ ] With "Spanish" existing, "spanish" and "  Spanish " are rejected with `You already have a deck called "Spanish"`
-- [ ] A name that differs only from other decks (e.g. "Spanish 2") is accepted
-- [ ] The check runs on the server; nothing is created on error and the typed text stays in the form
-- [ ] A unique index on lower(trim(name)) exists in the database and in `supabase/schema.sql`
-- [ ] Existing tests still pass untouched; `npm test`, `npm run lint` and `npm run build` pass
+- [x] Duplicate-name tests are written first through the deck-name validator and fail (red), then pass (green)
+- [x] With "Spanish" existing, "spanish" and "  Spanish " are rejected with `You already have a deck called "Spanish"`
+- [x] A name that differs only from other decks (e.g. "Spanish 2") is accepted
+- [x] The check runs on the server; nothing is created on error and the typed text stays in the form
+- [x] A unique index on lower(trim(name)) exists in the database and in `supabase/schema.sql`
+- [x] Existing tests still pass untouched; `npm test`, `npm run lint` and `npm run build` pass

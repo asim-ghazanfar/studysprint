@@ -4,14 +4,14 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Deck-name validator tests are written first and fail (red), then pass (green)
-- [ ] Empty or spaces-only deck name shows "Deck name is required" and creates nothing
-- [ ] Deck name of 81 characters shows "Deck name must be 80 characters or fewer"; 80 characters is accepted
-- [ ] Creating a deck named "Spanish" shows "Spanish" in the deck list after reload
-- [ ] Validation runs on the server, not only in the browser
-- [ ] The secret key is only read in server code and never reaches client components
-- [ ] Schema for decks and cards is provided, with RLS enabled on both tables
-- [ ] `npm test`, `npm run lint` and `npm run build` all pass
-- [ ] No `.env` file or key is committed
+- [x] Deck-name validator tests are written first and fail (red), then pass (green)
+- [x] Empty or spaces-only deck name shows "Deck name is required" and creates nothing
+- [x] Deck name of 81 characters shows "Deck name must be 80 characters or fewer"; 80 characters is accepted
+- [x] Creating a deck named "Spanish" shows "Spanish" in the deck list after reload
+- [x] Validation runs on the server, not only in the browser
+- [x] The secret key is only read in server code and never reaches client components
+- [x] Schema for decks and cards is provided, with RLS enabled on both tables
+- [x] `npm test`, `npm run lint` and `npm run build` all pass
+- [x] No `.env` file or key is committed

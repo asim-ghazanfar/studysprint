@@ -4,11 +4,11 @@
 
 **Blocked by:** 01: App skeleton + create and list decks. (Deploy early so every later change redeploys itself.)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The Vercel project is imported from the GitHub repository with the Next.js preset
-- [ ] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set in Vercel before the deploy, with the same names as in the local env file
-- [ ] The live URL opens, and creating a deck there saves it (it is still listed after reload)
-- [ ] `npm run build` passes locally before deploying
-- [ ] No secret appears in the repository, the build logs or the browser
-- [ ] A later push to the main branch triggers a new deployment
+- [x] The Vercel project is imported from the GitHub repository with the Next.js preset
+- [x] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set in Vercel before the deploy, with the same names as in the local env file
+- [x] The live URL opens, and creating a deck there saves it (it is still listed after reload)
+- [x] `npm run build` passes locally before deploying
+- [x] No secret appears in the repository, the build logs or the browser
+- [x] A later push to the main branch triggers a new deployment

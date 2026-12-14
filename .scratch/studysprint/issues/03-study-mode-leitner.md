@@ -4,16 +4,18 @@
 
 **Blocked by:** 02: Add cards to a deck, with validation.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Leitner tests are written first and fail (red), then pass (green)
-- [ ] A card in box 2 answered right moves to box 3
-- [ ] A card in box 5 answered right stays in box 5
-- [ ] A card in box 4 answered wrong goes to box 1
-- [ ] Given cards in boxes 3, 1 and 2, the first card shown is the box-1 card, then box 2, then box 3
-- [ ] Two cards in the same box are shown oldest first
-- [ ] Each card is shown exactly once per session; a missed card is not repeated in the same session
-- [ ] Boxes are still correct after reloading the page
-- [ ] An empty deck shows "Add some cards first" with a link back to the deck
-- [ ] All database writes happen in server code; the browser never calls Supabase
-- [ ] `npm test` passes with at least 6 meaningful tests in total; lint and build pass
+> **Superseded in part by 07:** the rule above that a missed card is not repeated in the same session was revisited after building (PRD, "Decisions Revisited After Building"). Since ticket 07, a first-time miss is shown once more at the end of the session.
+
+- [x] Leitner tests are written first and fail (red), then pass (green)
+- [x] A card in box 2 answered right moves to box 3
+- [x] A card in box 5 answered right stays in box 5
+- [x] A card in box 4 answered wrong goes to box 1
+- [x] Given cards in boxes 3, 1 and 2, the first card shown is the box-1 card, then box 2, then box 3
+- [x] Two cards in the same box are shown oldest first
+- [x] Each card is shown exactly once per session; a missed card is not repeated in the same session
+- [x] Boxes are still correct after reloading the page
+- [x] An empty deck shows "Add some cards first" with a link back to the deck
+- [x] All database writes happen in server code; the browser never calls Supabase
+- [x] `npm test` passes with at least 6 meaningful tests in total; lint and build pass
