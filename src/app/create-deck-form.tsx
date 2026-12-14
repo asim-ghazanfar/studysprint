@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createDeck, type CreateDeckState } from "./actions";
+import { buttonPrimary, errorText, input, panel } from "./ui";
 
 const initialState: CreateDeckState = { error: null, name: "" };
 
@@ -9,29 +10,26 @@ export function CreateDeckForm() {
   const [state, formAction, pending] = useActionState(createDeck, initialState);
 
   return (
-    <form action={formAction} className="flex flex-col gap-2">
-      <label htmlFor="deck-name" className="text-sm font-medium">
-        New deck name
+    <form action={formAction} className={`${panel} flex flex-col gap-3 p-5 sm:p-6`}>
+      <label htmlFor="deck-name" className="font-bold">
+        New deck
       </label>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <input
           id="deck-name"
           name="name"
+          placeholder="For example: Spanish verbs"
           defaultValue={state.name}
           aria-invalid={state.error ? true : undefined}
           aria-describedby={state.error ? "deck-name-error" : undefined}
-          className="flex-1 rounded border border-zinc-300 px-3 py-2"
+          className={input}
         />
-        <button
-          type="submit"
-          disabled={pending}
-          className="rounded bg-zinc-900 px-4 py-2 text-white disabled:opacity-50"
-        >
+        <button type="submit" disabled={pending} className={`${buttonPrimary} shrink-0`}>
           Create deck
         </button>
       </div>
       {state.error && (
-        <p id="deck-name-error" role="alert" className="text-sm text-red-600">
+        <p id="deck-name-error" role="alert" className={errorText}>
           {state.error}
         </p>
       )}

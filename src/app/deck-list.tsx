@@ -7,18 +7,29 @@ export async function DeckList() {
   const decks = await listDecks();
 
   if (decks.length === 0) {
-    return <p className="text-zinc-600">No decks yet. Create your first one.</p>;
+    return (
+      <p className="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">
+        No decks yet. Name your first deck above to start.
+      </p>
+    );
   }
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="grid gap-6 sm:grid-cols-2">
       {decks.map((deck) => (
-        <li key={deck.id}>
+        <li
+          key={deck.id}
+          data-depth={Math.min(deck.card_count, 2)}
+          className="stacked mb-3 mr-3 rounded-2xl"
+        >
           <Link
             href={`/decks/${deck.id}`}
-            className="block rounded border border-zinc-200 px-3 py-2 hover:bg-zinc-50"
+            className="lift flex min-h-32 flex-col justify-between gap-4 rounded-2xl border border-line bg-card p-5 shadow-(--shadow-soft)"
           >
-            {deck.name}
+            <span className="font-card text-xl leading-snug break-words">{deck.name}</span>
+            <span className="text-sm text-muted">
+              {deck.card_count === 1 ? "1 card" : `${deck.card_count} cards`}
+            </span>
           </Link>
         </li>
       ))}

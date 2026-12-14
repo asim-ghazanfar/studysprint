@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
+import { BoxMeter } from "../../box-meter";
+import { buttonPrimary, heading, panel, subheading } from "../../ui";
 import { AddCardForm } from "./add-card-form";
 
 export async function DeckDetails({ id }: { id: string }) {
@@ -11,25 +13,33 @@ export async function DeckDetails({ id }: { id: string }) {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{deck.name}</h1>
-      <Link
-        href={`/decks/${deck.id}/study`}
-        className="self-start rounded bg-zinc-900 px-4 py-2 text-white"
-      >
-        Study this deck
-      </Link>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className={`${heading} break-words`}>{deck.name}</h1>
+        <Link href={`/decks/${deck.id}/study`} className={`${buttonPrimary} shrink-0`}>
+          Study this deck
+        </Link>
+      </div>
       <AddCardForm deckId={deck.id} />
-      <section>
-        <h2 className="mb-2 text-lg font-semibold">Cards ({cards.length})</h2>
+      <section className="flex flex-col gap-3">
+        <h2 className={subheading}>
+          {cards.length === 1 ? "1 card" : `${cards.length} cards`}
+        </h2>
         {cards.length === 0 ? (
-          <p className="text-zinc-600">No cards yet. Add your first one above.</p>
+          <p className="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">
+            No cards yet. Write a question and its answer above.
+          </p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-3">
             {cards.map((card) => (
-              <li key={card.id} className="rounded border border-zinc-200 px-3 py-2">
-                <p className="font-medium">{card.front}</p>
-                <p className="text-zinc-600">{card.back}</p>
-                <p className="text-xs text-zinc-500">Box {card.box}</p>
+              <li
+                key={card.id}
+                className={`${panel} flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between`}
+              >
+                <div className="min-w-0">
+                  <p className="font-card text-lg break-words">{card.front}</p>
+                  <p className="text-muted break-words">{card.back}</p>
+                </div>
+                <BoxMeter box={card.box} />
               </li>
             ))}
           </ul>
