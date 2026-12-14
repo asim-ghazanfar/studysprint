@@ -5,6 +5,7 @@ import { getDeck } from "@/lib/decks";
 import { BoxMeter } from "../../box-meter";
 import { buttonPrimary, cardCount, emptyState, heading, panel, subheading } from "../../ui";
 import { AddCardForm } from "./add-card-form";
+import { DeleteDeck } from "./delete-deck";
 
 export async function DeckDetails({ id }: { id: string }) {
   const deck = await getDeck(id);
@@ -45,6 +46,7 @@ export async function DeckDetails({ id }: { id: string }) {
           </ul>
         )}
       </section>
+      <DeleteDeck deckId={deck.id} deckName={deck.name} cards={cards.length} />
     </>
   );
 }

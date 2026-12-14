@@ -41,3 +41,11 @@ export async function getDeck(id: string): Promise<Deck | null> {
   if (error) throw new Error("Could not load deck");
   return data;
 }
+
+// Deletes the deck and, through the foreign-key cascade, all of its cards.
+export async function deleteDeckById(id: string): Promise<boolean> {
+  if (!isUuid(id)) return false;
+  const { data, error } = await getSupabase().from("decks").delete().eq("id", id).select("id");
+  if (error) throw new Error("Could not delete deck");
+  return (data ?? []).length > 0;
+}

@@ -1,8 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { insertCard } from "@/lib/cards";
-import { getDeck } from "@/lib/decks";
+import { deleteDeckById, getDeck } from "@/lib/decks";
 import { validateCard, type CardErrors } from "@/lib/validation";
 
 export type AddCardState = {
@@ -31,4 +32,17 @@ export async function addCard(
   }
   revalidatePath(`/decks/${deckId}`);
   return { errors: {}, front: "", back: "" };
+}
+
+export async function deleteDeck(deckId: string): Promise<{ error: string }> {
+  try {
+    if (typeof deckId !== "string" || !(await deleteDeckById(deckId))) {
+      return { error: "This deck no longer exists." };
+    }
+  } catch {
+    return { error: "Could not delete deck. Please try again." };
+  }
+  revalidatePath("/");
+  // redirect() throws, so it stays outside the try block.
+  redirect("/");
 }
