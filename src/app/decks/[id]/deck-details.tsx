@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
 import { BoxMeter } from "../../box-meter";
-import { buttonPrimary, heading, panel, subheading } from "../../ui";
+import { buttonPrimary, cardCount, emptyState, heading, panel, subheading } from "../../ui";
 import { AddCardForm } from "./add-card-form";
 
 export async function DeckDetails({ id }: { id: string }) {
@@ -22,10 +22,10 @@ export async function DeckDetails({ id }: { id: string }) {
       <AddCardForm deckId={deck.id} />
       <section className="flex flex-col gap-3">
         <h2 className={subheading}>
-          {cards.length === 1 ? "1 card" : `${cards.length} cards`}
+          {cardCount(cards.length)}
         </h2>
         {cards.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">
+          <p className={emptyState}>
             No cards yet. Write a question and its answer above.
           </p>
         ) : (

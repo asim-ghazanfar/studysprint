@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { listDecks } from "@/lib/decks";
+import { cardCount, emptyState } from "./ui";
 
 export async function DeckList() {
   await connection();
@@ -8,7 +9,7 @@ export async function DeckList() {
 
   if (decks.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-line px-6 py-10 text-center text-muted">
+      <p className={emptyState}>
         No decks yet. Name your first deck above to start.
       </p>
     );
@@ -28,7 +29,7 @@ export async function DeckList() {
           >
             <span className="font-card text-xl leading-snug break-words">{deck.name}</span>
             <span className="text-sm text-muted">
-              {deck.card_count === 1 ? "1 card" : `${deck.card_count} cards`}
+              {cardCount(deck.card_count)}
             </span>
           </Link>
         </li>

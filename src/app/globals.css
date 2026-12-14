@@ -11,6 +11,8 @@
   --color-accent-tint: #e4ede8;
   --color-rule: #a65f52;
   --color-blush: #f5e6e1;
+  --color-blush-dark: #efdad3;
+  --color-clay-dark: #8e4b40;
   --font-sans: var(--font-ui);
   --font-card: var(--font-literata);
   --shadow-soft: 0 1px 2px rgb(60 50 40 / 0.06), 0 10px 30px -14px rgb(60 50 40 / 0.28);
@@ -27,78 +29,80 @@ body {
   outline-offset: 3px;
 }
 
-/* A paper card with one or two cards peeking out behind it, like a real deck. */
-.stacked {
-  position: relative;
-  isolation: isolate;
-}
-.stacked::before,
-.stacked::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  border: 1px solid var(--color-line);
-  background: var(--color-card);
-}
-.stacked::before {
-  transform: translate(6px, 6px) rotate(1.2deg);
-}
-.stacked::after {
-  transform: translate(12px, 11px) rotate(2.4deg);
-  opacity: 0.7;
-}
-.stacked[data-depth="1"]::after,
-.stacked[data-depth="0"]::after,
-.stacked[data-depth="0"]::before {
-  display: none;
-}
+@layer components {
+  /* A paper card with one or two cards peeking out behind it, like a real deck. */
+  .stacked {
+    position: relative;
+    isolation: isolate;
+  }
+  .stacked::before,
+  .stacked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+  }
+  .stacked::before {
+    transform: translate(6px, 6px) rotate(1.2deg);
+  }
+  .stacked::after {
+    transform: translate(12px, 11px) rotate(2.4deg);
+    opacity: 0.7;
+  }
+  .stacked[data-depth="1"]::after,
+  .stacked[data-depth="0"]::after,
+  .stacked[data-depth="0"]::before {
+    display: none;
+  }
 
-/* An index card: soft clay top rule and faint writing lines. */
-.index-card {
-  background-color: var(--color-card);
-  background-image:
-    linear-gradient(rgb(166 95 82 / 0.55), rgb(166 95 82 / 0.55)),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2.5rem,
-      rgb(63 107 94 / 0.1) 2.5rem,
-      rgb(63 107 94 / 0.1) calc(2.5rem + 1px)
-    );
-  background-size: 100% 1.5px, 100% 100%;
-  background-position: 0 3rem, 0 3.1rem;
-  background-repeat: no-repeat, no-repeat;
-  border: 1px solid var(--color-line);
-  box-shadow: var(--shadow-soft);
-}
+  /* An index card: soft clay top rule and faint writing lines. */
+  .index-card {
+    background-color: var(--color-card);
+    background-image:
+      linear-gradient(rgb(166 95 82 / 0.55), rgb(166 95 82 / 0.55)),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2.5rem,
+        rgb(63 107 94 / 0.1) 2.5rem,
+        rgb(63 107 94 / 0.1) calc(2.5rem + 1px)
+      );
+    background-size: 100% 1.5px, 100% 100%;
+    background-position: 0 3rem, 0 3.1rem;
+    background-repeat: no-repeat, no-repeat;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-soft);
+  }
 
-/* The study card flip. */
-.flip-scene {
-  perspective: 1600px;
-}
-.flip-inner {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.flip-inner[data-flipped="true"] {
-  transform: rotateY(180deg);
-}
-.flip-face {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-}
-.flip-back {
-  transform: rotateY(180deg);
-}
+  /* The study card flip. */
+  .flip-scene {
+    perspective: 1600px;
+  }
+  .flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .flip-inner[data-flipped="true"] {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
 
-.lift {
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-.lift:hover {
-  transform: translateY(-2px);
+  .lift {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
