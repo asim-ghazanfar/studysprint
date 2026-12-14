@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextBox, studyOrder } from "./leitner";
+import { afterAnswer, nextBox, studyOrder } from "./leitner";
 
 describe("nextBox", () => {
   it("moves a card in box 2 answered correctly to box 3", () => {
@@ -33,5 +33,24 @@ describe("studyOrder", () => {
       card("older", 2, "2026-01-01T00:00:00Z"),
     ];
     expect(studyOrder(cards).map((c) => c.id)).toEqual(["older", "newer"]);
+  });
+});
+
+describe("afterAnswer", () => {
+  const item = (id: string, secondTry = false) => ({ id, secondTry });
+
+  it("removes a card answered right from the session queue", () => {
+    expect(afterAnswer([item("a"), item("b")], "right")).toEqual([item("b")]);
+  });
+
+  it("moves a first-time miss to the end of the queue as a second try", () => {
+    expect(afterAnswer([item("a"), item("b")], "wrong")).toEqual([
+      item("b"),
+      item("a", true),
+    ]);
+  });
+
+  it("does not queue a card again when its second try is missed", () => {
+    expect(afterAnswer([item("a", true), item("b")], "wrong")).toEqual([item("b")]);
   });
 });

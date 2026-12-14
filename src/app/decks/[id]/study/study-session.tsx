@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import type { Answer } from "@/lib/leitner";
+import { afterAnswer, type Answer } from "@/lib/leitner";
 import { buttonPrimary, buttonSoft, errorText, link, panel } from "../../../ui";
 import { answerCard } from "./actions";
 import { FlashCard } from "./flash-card";
@@ -18,15 +18,17 @@ export function StudySession({
   deckName: string;
   cards: SessionCard[];
 }) {
-  // Freeze the order for the whole session: saving an answer re-renders the page
+  // The queue lives only in this component: saving an answer re-renders the page
   // on the server with re-sorted cards, which must not reshuffle this session.
-  const [cards] = useState(initialCards);
-  const [index, setIndex] = useState(0);
+  const [queue, setQueue] = useState(() =>
+    initialCards.map((card) => ({ ...card, secondTry: false })),
+  );
+  const [answered, setAnswered] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  if (index >= cards.length) {
+  if (queue.length === 0) {
     return (
       <section className={`${panel} flex flex-col items-start gap-4 px-6 py-10 sm:px-12`}>
         <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-accent-tint text-2xl text-accent">
@@ -34,7 +36,7 @@ export function StudySession({
         </span>
         <h1 className="text-3xl font-bold">Done</h1>
         <p className="max-w-prose text-lg text-muted">
-          You studied all {cards.length} cards in {deckName}. Cards you missed are back in
+          You studied all {initialCards.length} cards in {deckName}. Cards you missed are back in
           box 1, so they come first next time.
         </p>
         <div className="flex flex-wrap items-center gap-4">
@@ -50,18 +52,23 @@ export function StudySession({
     );
   }
 
-  const card = cards[index];
+  const card = queue[0];
+  const total = answered + queue.length;
 
   function answer(value: Answer) {
     setError(null);
     startTransition(async () => {
-      const result = await answerCard(card.id, value);
-      if (!result.ok) {
-        setError(result.error);
-        return;
+      // Only the first answer moves the box; a second try is practice only.
+      if (!card.secondTry) {
+        const result = await answerCard(card.id, value);
+        if (!result.ok) {
+          setError(result.error);
+          return;
+        }
       }
       setFlipped(false);
-      setIndex((i) => i + 1);
+      setAnswered((n) => n + 1);
+      setQueue((q) => afterAnswer(q, value));
     });
   }
 
@@ -71,23 +78,29 @@ export function StudySession({
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="truncate text-2xl font-bold">{deckName}</h1>
           <p className="shrink-0 text-muted">
-            Card {index + 1} of {cards.length}
+            Card {answered + 1} of {total}
           </p>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-accent-tint" aria-hidden="true">
           <div
             className="h-full bg-accent transition-[width]"
-            style={{ width: `${(index / cards.length) * 100}%` }}
+            style={{ width: `${(answered / total) * 100}%` }}
           />
         </div>
       </div>
 
+      {card.secondTry && (
+        <p className="-mb-3 self-start rounded-full bg-blush px-3 py-1 text-sm font-bold text-clay-dark">
+          Second try
+        </p>
+      )}
+
       <FlashCard
-        key={card.id}
+        key={`${card.id}-${card.secondTry}`}
         front={card.front}
         back={card.back}
         flipped={flipped}
-        remaining={cards.length - index - 1}
+        remaining={queue.length - 1}
         onFlip={() => setFlipped((f) => !f)}
       />
 

@@ -15,3 +15,13 @@ export function studyOrder<T extends StudyCard>(cards: T[]): T[] {
       a.box - b.box || Date.parse(a.created_at) - Date.parse(b.created_at),
   );
 }
+
+export type QueueItem = { secondTry: boolean };
+
+export function afterAnswer<T extends QueueItem>(queue: T[], answer: Answer): T[] {
+  const [current, ...rest] = queue;
+  if (answer === "wrong" && !current.secondTry) {
+    return [...rest, { ...current, secondTry: true }];
+  }
+  return rest;
+}
