@@ -14,9 +14,13 @@ export function validateDeckName(
   const key = name.toLowerCase();
   const existing = existingNames.find((n) => n.trim().toLowerCase() === key);
   if (existing !== undefined) {
-    return { ok: false, error: `You already have a deck called "${existing.trim()}"` };
+    return { ok: false, error: duplicateDeckNameMessage(existing.trim()) };
   }
   return { ok: true, name };
+}
+
+export function duplicateDeckNameMessage(existingName: string): string {
+  return `You already have a deck called "${existingName}"`;
 }
 
 export type CardErrors = { front?: string; back?: string };
