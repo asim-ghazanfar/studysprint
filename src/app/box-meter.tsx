@@ -1,8 +1,10 @@
 import { MAX_BOX } from "@/lib/leitner";
 
 export function BoxMeter({ box }: { box: number }) {
+  const label = `Box ${box} of ${MAX_BOX}`;
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-muted">
+    // Dots only on screen; the hover title and hidden text give the exact box.
+    <span title={label} className="inline-flex items-center">
       <span aria-hidden="true" className="flex gap-1">
         {Array.from({ length: MAX_BOX }, (_, i) => (
           <span
@@ -11,7 +13,7 @@ export function BoxMeter({ box }: { box: number }) {
           />
         ))}
       </span>
-      Box {box}
+      <span className="sr-only">{label}</span>
     </span>
   );
 }
