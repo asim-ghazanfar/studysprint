@@ -4,11 +4,11 @@
 
 **Blocked by:** 03: Study mode with Leitner boxes.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Box-count tests are written first and committed failing (red), then pass (green)
-- [ ] A deck with no cards shows 0 in all five boxes
-- [ ] Cards in boxes 1, 3, 3 and 5 show counts 1, 0, 2, 0, 1
-- [ ] The result always has exactly five entries
-- [ ] Screen readers hear each box and its count (for example "Box 3: 2 cards")
-- [ ] Works on a phone screen; existing tests still pass untouched; lint and build pass
+- [x] Box-count tests are written first and committed failing (red), then pass (green)
+- [x] A deck with no cards shows 0 in all five boxes
+- [x] Cards in boxes 1, 3, 3 and 5 show counts 1, 0, 2, 0, 1
+- [x] The result always has exactly five entries
+- [x] Screen readers hear each box and its count (for example "Box 3: 2 cards")
+- [x] Works on a phone screen; existing tests still pass untouched; lint and build pass
